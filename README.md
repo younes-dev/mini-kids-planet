@@ -1,99 +1,36 @@
-# Mini Kids Planet — Prototype de démonstration
+# Mini Kids Planet — prototype interactif
 
-## 1. Objectif
-Prototype web responsive d'une plateforme de gestion de stock et de ventes multi-boutiques pour Mini Kids Planet. Il permet de parcourir les principaux écrans depuis un ordinateur ou un téléphone, sans installation ni serveur.
+Prototype statique responsive pour explorer la boutique enfant, le pilotage central et les espaces des boutiques vendeuses.
 
-## 2. Démarrage
-1. Décompresser l'archive.
-2. Ouvrir `index.html` dans un navigateur récent.
-3. Choisir un profil de démonstration et saisir le mot de passe correspondant.
+## Ouvrir la démonstration
 
-### Comptes de démonstration
-| Profil | Mot de passe |
-|---|---|
+- Ouvrir `index.html` dans un navigateur, ou consulter GitHub Pages.
+- La vitrine client est accessible par **Découvrir la boutique**.
+- Les opérations métier se testent avec les profils ci-dessous.
+
+| Profil | Mot de passe de démonstration |
+| --- | --- |
 | Administration centrale | `ADMIN2026` |
 | Vendeur 1 | `V1-2026` |
 | Vendeur 2 | `V2-2026` |
 
-Ces comptes sont uniquement des exemples. Ne pas utiliser ces mots de passe en production.
+## Parcours inclus
 
-## 3. Fonctionnalités incluses dans le prototype
-- Connexion simulée avec trois profils.
-- Navigation distincte entre l'administration centrale et l'espace vendeur.
-- Tableau de bord avec indicateurs calculés à partir des données de démonstration.
-- Enregistrement d'arrivages (référence, date, fournisseur, produit, quantité).
-- Catalogue produits (SKU, catégorie, prix en MAD, tailles, couleurs et stock).
-- Affectation de quantités à une boutique.
-- Création de boutiques de démonstration.
-- Enregistrement de ventes par boutique et par canal (magasin / en ligne).
-- Historique des ventes et synthèse simple par boutique.
-- Interface responsive pour mobile et ordinateur.
-- Persistance locale dans `localStorage` du navigateur.
+- **Boutique client** : recherche et filtres, 200 SKU de démonstration, panier, commande et historique.
+- **Administration** : arrivages et anomalies, affectation d’un lot à une boutique, transferts en transit, catalogue, vendeurs, ventes, retours, exports CSV et journal de mouvements.
+- **Boutique vendeuse** : réception contradictoire, stock isolé par boutique, ventes, retours et rapports dépliables par mois, semaine, arrivage et variante.
+- **Stock** : chaque variante possède un SKU. Une affectation sort le stock central et le place en transit; le vendeur ne le rend disponible qu’après réception. Une vente le décrémente. Un retour contrôlé peut le réintégrer.
+- **Persistance** : les changements sont stockés dans `localStorage`. Le bouton « Réinitialiser » restaure les exemples sur cet appareil.
 
-## 4. Parcours métier cible
-1. L'administration enregistre un arrivage fournisseur.
-2. Les produits sont créés ou mis à jour dans le catalogue central.
-3. L'administration attribue une quantité à une boutique vendeuse.
-4. Le vendeur enregistre les ventes physiques ou en ligne.
-5. Les stocks et les rapports doivent être recalculés de manière cohérente.
-6. L'administration suit l'activité globale et compare les boutiques.
+Les photos sont chargées depuis des URL publiques Unsplash. Le prototype ne télécharge pas ces images dans le dépôt.
 
-## 5. Points restant à faire avant une vraie mise en production
+## Données d’exemple
 
-### Priorité 0 — Fiabilité fonctionnelle
-- [ ] Définir le modèle de stock exact : stock central, stock attribué, stock réservé, stock vendu, retours et ajustements.
-- [ ] Décrémenter automatiquement le stock disponible lors d'une vente et empêcher les ventes au-delà du stock.
-- [ ] Empêcher qu'une affectation dépasse le stock central disponible.
-- [ ] Définir les règles d'annulation, remboursement, retour et échange.
-- [ ] Ajouter la gestion des variantes réelles (une ligne de stock par SKU / taille / couleur).
-- [ ] Garantir la cohérence des totaux entre stock central, boutiques et ventes.
+Le lot `ARR-2026-012` montre 248 unités attendues, 245 physiquement reçues, 244 acceptées, 3 manquantes et 1 abîmée. Le transfert `TRF-2026-088` vers Vendeur 1 illustre les unités reçues, les ventes FIFO et les retours remis en stock. Ces chiffres sont des exemples pour parcourir les écrans.
 
-### Priorité 1 — Backend, comptes et sécurité
-- [ ] Créer une API backend et une base de données centralisée.
-- [ ] Remplacer la connexion simulée par une authentification sécurisée (hash des mots de passe, sessions, réinitialisation).
-- [ ] Mettre en place les rôles et autorisations : administrateur, responsable boutique, vendeur.
-- [ ] Isoler les données de chaque boutique côté serveur.
-- [ ] Ajouter journal d'audit : utilisateur, date, opération, ancienne et nouvelle valeur.
-- [ ] Ne jamais conserver de mots de passe ou secrets dans le code front-end.
+## Limites avant un usage réel
 
-### Priorité 2 — Vente en ligne et intégrations
-- [ ] Créer la vitrine publique et les fiches produits consultables par les clients.
-- [ ] Ajouter panier, commande, confirmation et suivi de commande.
-- [ ] Intégrer une passerelle de paiement et gérer les notifications de paiement.
-- [ ] Définir livraison, frais, zones desservies et suivi transporteur.
-- [ ] Synchroniser les commandes web avec les stocks des boutiques.
-- [ ] Prévoir l'import/export CSV ou Excel des produits, arrivages, stocks et ventes.
+Cette version est un prototype front-end. Les comptes et les modifications existent dans le navigateur courant et ne se synchronisent pas entre utilisateurs. Le mot de passe de démonstration n’est pas une protection de production. GitHub Pages ne fournit pas de base de données ou d’authentification serveur.
 
-### Priorité 3 — Pilotage et qualité
-- [ ] Ajouter filtres par période, boutique, canal, produit et statut.
-- [ ] Produire des rapports journaliers et mensuels exportables.
-- [ ] Ajouter alertes de stock faible et notifications d'opérations.
-- [ ] Ajouter pagination, recherche et tri sur les grands tableaux.
-- [ ] Écrire tests unitaires, tests API et tests de parcours utilisateur.
-- [ ] Tester les règles de concurrence (deux ventes simultanées sur la dernière unité).
-- [ ] Mettre en place sauvegardes, supervision, journalisation et procédure de restauration.
+Avant d’y confier des données clients ou d’ouvrir un vrai accès vendeur, relier l’interface à une API et une base partagées, mettre en place une authentification sécurisée, les permissions côté serveur, les paiements et les règles de livraison. Ne pas utiliser les comptes de démonstration pour protéger des données réelles.
 
-### Priorité 4 — Déploiement
-- [ ] Choisir et configurer l'hébergement du front-end et du backend.
-- [ ] Configurer le nom de domaine et HTTPS.
-- [ ] Préparer environnements développement, test et production.
-- [ ] Configurer CI/CD et stratégie de migration de base de données.
-- [ ] Faire une recette métier avec de vraies données de test non sensibles.
-- [ ] Définir support, maintenance, sauvegarde et politique de confidentialité.
-
-## 6. Limites connues de cette archive
-- Il s'agit d'un prototype front-end local, pas d'un système commercial complet.
-- Les données sont stockées dans le navigateur courant : elles ne sont pas partagées entre utilisateurs, appareils ou boutiques.
-- La connexion est simulée et ne constitue pas une sécurité réelle.
-- Les actions d'arrivage, d'affectation et de vente illustrent le parcours mais ne réalisent pas encore une comptabilité de stock complète.
-- Les valeurs d'exemple sont fictives.
-- L'interface utilise une police distante facultative ; le fonctionnement de base reste accessible si elle ne charge pas.
-
-## 7. Structure
-- `index.html` : structure de l'application.
-- `styles.css` : styles et responsive design.
-- `app.js` : données fictives, navigation et interactions.
-- `README.md` : description, comptes de démo et backlog restant.
-
-## 8. Prochaine étape recommandée
-Valider les règles métier de stock et de variantes avant de construire le backend. C'est le socle qui évitera les écarts entre les quantités reçues, attribuées, vendues et disponibles.
