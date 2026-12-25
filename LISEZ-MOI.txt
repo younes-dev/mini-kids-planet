@@ -1,0 +1,10 @@
+# Mini Kids Planet — dossier de compréhension
+
+Commencez par ouvrir `Mini-Kids-Planet_Processus-Metier.pdf` ou le fichier DOCX.
+Le fichier HTML peut être ouvert directement dans un navigateur. Le Markdown est la version source modifiable.
+
+Le dossier décrit le fonctionnement métier cible, les rôles, les flux de stock, les ventes, les règles de calcul, la sécurité, les données et les phases de réalisation.
+
+Important : le document distingue explicitement le fonctionnement cible du prototype front-end. Le prototype ne doit pas être utilisé pour gérer du stock réel ou des ventes réelles tant qu'un backend partagé, une authentification sécurisée et les contrôles de stock ne sont pas développés et testés.
+
+Fichiers du prototype inclus : index.html, styles.css, app.js, README.md

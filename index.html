@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini Kids Planet — Démo de gestion multi-boutiques</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="login" class="login-screen">
+  <div class="login-card">
+    <div class="brand"><span class="brand-mark">✦</span><div><b>Mini Kids Planet</b><small>Gestion centralisée & multi-boutiques</small></div></div>
+    <h1>Bienvenue</h1><p class="muted">Connectez-vous à votre espace de démonstration.</p>
+    <label>Compte<select id="account"><option value="admin">Administration centrale</option><option value="v1">Vendeur 1</option><option value="v2">Vendeur 2</option></select></label>
+    <label>Mot de passe<input id="password" type="password" placeholder="Mot de passe de démonstration"></label>
+    <button class="primary full" id="loginBtn">Se connecter</button>
+    <p class="hint">Démo : admin / ADMIN2026 · vendeur1 / V1-2026 · vendeur2 / V2-2026</p>
+    <p id="loginError" class="error"></p>
+  </div>
+</div>
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand side-brand"><span class="brand-mark">✦</span><div><b>Mini Kids<br>Planet</b><small id="roleLabel">Administration</small></div></div>
+    <nav id="nav"></nav>
+    <button id="logoutBtn" class="logout">↪ Déconnexion</button>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">ESPACE DE GESTION</span><h1 id="pageTitle">Tableau de bord</h1></div><div class="user-pill"><span class="avatar">M</span><div><b id="userName">Admin</b><small id="userRole">Mini Kids Planet</small></div></div></header>
+    <section id="content"></section>
+    <footer>Mini Kids Planet · Prototype front-end · Données fictives stockées dans ce navigateur</footer>
+  </main>
+</div>
+<script src="app.js"></script>
+</body></html>
