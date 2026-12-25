@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=603a483">
+  <link rel="stylesheet" href="styles.css?v=allocation-flow-v1">
 </head>
 <body>
   <div id="login" class="entry-screen">
@@ -25,7 +25,7 @@
         <label for="account">Votre espace</label>
         <select id="account"><option value="admin">Administration centrale</option><option value="v1">Boutique — Vendeur 1</option><option value="v2">Boutique — Vendeur 2</option></select>
         <label for="password">Mot de passe démo</label>
-        <input id="password" type="password" autocomplete="current-password" placeholder="Saisir le mot de passe">
+        <input id="password" type="text" autocomplete="off" placeholder="Code de démonstration">
         <button class="button button-primary full" id="loginBtn">Ouvrir mon espace <span>→</span></button>
         <p id="loginError" class="error" role="alert"></p>
         <details class="demo-access"><summary>Accès de démonstration</summary><div>Admin <code>ADMIN2026</code> · Vendeur 1 <code>V1-2026</code> · Vendeur 2 <code>V2-2026</code></div></details>
@@ -53,7 +53,7 @@
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <dialog id="modal" class="modal"><div id="modalContent"></div></dialog>
-  <script src="app.js?v=603a483"></script>
+  <script src="app.js?v=allocation-flow-v1"></script>
 </body>
 </html>
 
