@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#152d36">
+  <meta name="theme-color" content="#141638">
   <meta name="description" content="Mini Kids Planet — boutique enfant et gestion multi-boutiques, démonstration interactive.">
   <title>Mini Kids Planet — Boutique & pilotage</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=allocation-flow-v1">
+  <link rel="stylesheet" href="styles.css?v=v1-design-refresh">
+  <link rel="stylesheet" href="refresh.css?v=2026-12">
 </head>
 <body>
   <div id="login" class="entry-screen">
@@ -42,6 +43,20 @@
       <div class="sidebar-bottom"><div class="demo-chip"><span></span> MODE DÉMO · NAVIGATEUR</div><button id="logoutBtn" class="logout"><span>↪</span> Quitter l’espace</button></div>
     </aside>
     <main class="main">
+      <header class="customer-topbar hidden" id="customerTopbar">
+        <a class="customer-brand" href="#" data-page="home"><span class="brand-mark">✦</span><span><b>Mini Kids Planet</b><small>Mode enfant · Multi-boutiques</small></span></a>
+        <nav class="customer-links" aria-label="Collections">
+          <button data-page="shop" data-category="Nouveautés">Nouveautés</button>
+          <button data-page="shop" data-category="Robes">Fille <span>⌄</span></button>
+          <button data-page="shop" data-category="Hauts & T-shirts">Garçon <span>⌄</span></button>
+          <button data-page="shop" data-category="Bébé (0–24 mois)">Bébé (0–24 mois) <span>⌄</span></button>
+          <button data-page="shop" data-category="Chaussures">Chaussures</button>
+          <button data-page="shop" data-category="Accessoires">Accessoires</button>
+          <button class="sale-link" data-page="shop" data-category="Promotions">Promotions</button>
+        </nav>
+        <label class="customer-search"><span>⌕</span><input id="globalShopSearch" placeholder="Rechercher un article, une marque…" aria-label="Rechercher dans la boutique"></label>
+        <div class="customer-actions"><button data-page="orders" aria-label="Mes commandes">♙</button><button data-action="favorites" aria-label="Favoris">♡</button><button data-page="cart" aria-label="Mon panier">♧<span id="customerCartCount">0</span></button><button data-action="staff-login" aria-label="Espace professionnel">⇥</button></div>
+      </header>
       <header class="topbar">
         <div class="mobile-brand"><span class="brand-mark">✦</span><b>Mini Kids Planet</b></div>
         <div class="crumb"><span id="crumbArea">CENTRE</span><span class="crumb-slash">/</span><span id="crumbPage">Tableau de bord</span></div>
@@ -53,7 +68,8 @@
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <dialog id="modal" class="modal"><div id="modalContent"></div></dialog>
-  <script src="app.js?v=allocation-flow-v1"></script>
+  <script src="app.js?v=v1-complete-design"></script>
+  <script src="refresh.js?v=v1-complete-design"></script>
 </body>
 </html>
 
