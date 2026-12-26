@@ -8,13 +8,13 @@ const photoSet = {
   Chambre: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=800&q=82'
 };
 const catalogSeeds = [
-  ['Robe fleurie à volants','Vêtements',250,'ROB','👗'],['Ensemble sweat nuage','Vêtements',320,'ENS','🧥'],['T-shirt mini explorateur','Vêtements',145,'TSH','👕'],['Pantalon souple bébé','Vêtements',185,'PAN','👖'],['Pyjama étoilé','Vêtements',210,'PYJ','🌙'],
-  ['Baskets premiers pas','Chaussures',290,'BAS','👟'],['Sandales soleil','Chaussures',230,'SAN','🩴'],['Bottes pluie arc-en-ciel','Chaussures',340,'BOT','🥾'],['Chaussons tout doux','Chaussures',125,'CHS','🧦'],['Sac à dos aventure','Accessoires',280,'SAC','🎒'],
-  ['Doudou compagnon','Jouets',160,'DOU','🧸'],['Jeu de construction bois','Jouets',390,'JOU','🧩'],['Poupée jardin secret','Jouets',275,'POU','🪆'],['Puzzle animaux','Jouets',190,'PUZ','🧩'],['Veilleuse lune','Chambre',220,'VEI','🌙'],
-  ['Couverture douce','Puériculture',310,'COU','🧺'],['Bavoir petit soleil','Puériculture',85,'BAV','☀️'],['Bonnet maille','Accessoires',120,'BON','🧢'],['Gourde mini planète','Accessoires',150,'GOU','🍼'],['Boîte à trésors','Chambre',180,'BOX','🎁']
+  ['Robe fleurie à volants','Vêtements',259,'ROBE','👗'],['Robe brodée en coton','Vêtements',299,'BROD','👗'],['Robe col Claudine','Vêtements',299,'CLAU','👗'],['Robe rayée avec ceinture','Vêtements',279,'RAYE','👗'],['Polo classique en piqué','Vêtements',189,'POLO','👕'],
+  ['Gilet en maille côtelée','Vêtements',239,'GILET','🧥'],['Veste légère imperméable','Vêtements',299,'VESTE','🧥'],['Sweat rayé col rond','Vêtements',229,'SWEAT','👕'],['Blouse brodée en coton','Vêtements',219,'BLOU','👚'],['Pantalon souple bébé','Vêtements',185,'PANT','👖'],
+  ['Baskets sport chic','Chaussures',349,'BASK','👟'],['Sandales premiers pas','Chaussures',229,'SAND','🩴'],['Bottes pluie arc-en-ciel','Chaussures',329,'BOTT','🥾'],['Chaussons tout doux','Chaussures',129,'CHAU','🧦'],['Chapeau en paille','Accessoires',149,'CHAP','👒'],
+  ['Sac à dos aventure','Accessoires',279,'SAC','🎒'],['Pyjama étoilé','Vêtements',199,'PYJA','🌙'],['Doudou compagnon','Jouets',159,'DOUD','🧸'],['Couverture douce','Puériculture',219,'COUV','🧺'],['Gourde mini planète','Accessoires',129,'GOUR','🍼']
 ];
 const variants = [
-  ['2 ans','Rose'],['3 ans','Rose'],['4 ans','Rose'],['5 ans','Rose'],['6 ans','Rose'],['2 ans','Crème'],['3 ans','Crème'],['4 ans','Crème'],['5 ans','Crème'],['6 ans','Crème']
+  ['2–3 ans','Rose'],['4–5 ans','Rose'],['6–7 ans','Rose'],['8–9 ans','Rose'],['10–12 ans','Rose'],['2–3 ans','Bleu marine'],['4–5 ans','Bleu marine'],['6–7 ans','Bleu marine'],['8–9 ans','Bleu marine'],['10–12 ans','Bleu marine']
 ];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -29,11 +29,12 @@ function initialData(){
     return {id:`P${String(n).padStart(3,'0')}`,familyId:`F${String(fi+1).padStart(2,'0')}`,family:f[0],name:`${f[0]} · ${v[0]} · ${v[1]}`,sku:`MKP-${f[3]}-${String(n).padStart(3,'0')}`,category:f[1],price:f[2],size:v[0],color:v[1],icon:f[4],image:photoSet[f[1]]};
   }));
   const stores = [
-    {id:'v1',name:'Vendeur 1',shop:'Les petits explorateurs',email:'vendeur1@demo.local',password:'V1-2026'},
-    {id:'v2',name:'Vendeur 2',shop:'La cabane des enfants',email:'vendeur2@demo.local',password:'V2-2026'}
+    {id:'v1',name:'Vendeur 1',shop:'Boutique Casablanca — Anfa',email:'vendeur1@demo.local',password:'V1-2026'},
+    {id:'v2',name:'Vendeur 2',shop:'Boutique Rabat — Agdal',email:'vendeur2@demo.local',password:'V2-2026'},
+    {id:'v3',name:'Vendeur 3',shop:'Boutique Marrakech — Guéliz',email:'vendeur3@demo.local',password:'V3-2026'}
   ];
   const inventory=[];
-  products.forEach((p,i)=>{if(i>0) inventory.push({id:`LOT-C-${p.sku}`,sku:p.sku,location:'central',arrivalRef:'ARR-2026-011',qty:18+(i*7)%38});});
+  products.forEach((p,i)=>{if(i>0)inventory.push({id:`LOT-C-${p.sku}`,sku:p.sku,location:'central',arrivalRef:'ARR-2026-011',qty:100+(i*23)%145});if(i>0)for(const [j,store] of stores.entries())inventory.push({id:`LOT-${store.id}-${p.sku}`,sku:p.sku,location:store.id,arrivalRef:'ARR-2026-011',qty:7+(i*7+j*5)%20});});
   inventory.push({id:'LOT-V1-ARR012',sku:products[0].sku,location:'v1',arrivalRef:'ARR-2026-012',qty:193});
   const sales = [
     {ref:'CMD-1048',date:'2026-12-15T16:05',sku:products[0].sku,product:products[0].name,storeId:'v1',store:'Vendeur 1',channel:'En ligne',qty:18,amount:4500,lotBreakdown:[{arrivalRef:'ARR-2026-012',qty:18}]},
@@ -63,6 +64,10 @@ function initialData(){
 let db;
 try { db=JSON.parse(localStorage.getItem(DB_KEY)) || initialData(); } catch { db=initialData(); }
 if(!localStorage.getItem(DB_KEY)) localStorage.setItem(DB_KEY,JSON.stringify(db));
+const demoArrivalReferents={'ARR-2026-012':'Équipe achats · Démo','ARR-2026-011':'Équipe réception · Démo'};
+let migratedArrivalReferents=false;
+(db.arrivals||[]).forEach(arr=>{if(!arr.referent?.trim()){arr.referent=demoArrivalReferents[arr.ref]||'Équipe réception · Démo';migratedArrivalReferents=true;}});
+if(migratedArrivalReferents)localStorage.setItem(DB_KEY,JSON.stringify(db));
 let role=''; let page=''; let productLimit=24; let productQuery=''; let categoryFilter='Toutes'; let orderFilter='Toutes'; let allocationMode='selected';
 
 function save(){localStorage.setItem(DB_KEY,JSON.stringify(db));}
@@ -88,21 +93,27 @@ $('#resetBtn').addEventListener('click',()=>{if(!confirm('Réinitialiser la dém
 $('#topCart').addEventListener('click',()=>go('cart'));
 
 const navs={
-  admin:[['dashboard','◫','Vue d’ensemble'],['arrivals','↓','Arrivages'],['allocations','⇄','Affectations'],['stock','▦','Stock & audit'],['products','◇','Catalogue'],['stores','▣','Boutiques vendeurs'],['sales','↗','Ventes & commandes'],['returns','↶','Retours'],['reports','▤','Analyses']],
-  seller:[['dashboard','◫','Vue d’ensemble'],['receipts','↓','Réceptions'],['stock','▦','Mon stock'],['sales','↗','Mes ventes'],['returns','↶','Retours'],['reports','▤','Analyse par arrivage']],
+  admin:[['dashboard','⌂','Tableau de bord'],['products','◇','Catalogue'],['arrivals','⇣','Arrivages'],['stock','▣','Stock central'],['allocations','⇄','Affectations'],['sales','▱','Commandes'],['returns','↶','Retours'],['stores','▦','Boutiques vendeurs'],['reports','▥','Rapports'],['audit','☑','Audit']],
+  seller:[['dashboard','⌂','Vue d’ensemble'],['stock','▣','Mon stock'],['sales','▱','Vendre (magasin)'],['sellerOrders','▢','Commandes à préparer'],['receipts','↓','Réceptions'],['returns','↶','Retours'],['restock','＋','Demander un réassort'],['reports','▥','Stock & ventes par arrivage']],
   customer:[['home','⌂','Accueil'],['shop','◇','Tous les produits'],['orders','▤','Suivi de commandes']]
 };
 function render(){
   const isAdmin=role==='admin', isCustomer=role==='customer', st=currentStore();
+  $('.sidebar')?.classList.toggle('hidden',isCustomer);
+  $('.topbar')?.classList.toggle('hidden',isCustomer);
+  $('#customerTopbar')?.classList.toggle('hidden',!isCustomer);
+  $('#app').classList.toggle('customer-shell',isCustomer);
   const list=isCustomer?navs.customer:isAdmin?navs.admin:navs.seller;
   $('#nav').innerHTML=list.map(([id,icon,label])=>`<button class="nav-item ${page===id?'active':''}" data-page="${id}"><span>${icon}</span>${label}${id==='cart'?`<small>${db.cart.length}</small>`:''}</button>`).join('');
   $('#roleLabel').textContent=isCustomer?'Boutique en ligne':isAdmin?'Administration centrale':st?.shop||st?.name||'Espace boutique';
   $('#navCaption').textContent=isCustomer?'MINI KIDS PLANET':isAdmin?'PILOTAGE CENTRAL':'MA BOUTIQUE';
   $('#crumbArea').textContent=isCustomer?'BOUTIQUE':isAdmin?'CENTRE':'BOUTIQUE VENDEUR';
-  const titles={dashboard:'Tableau de bord',arrivals:'Arrivages & contrôle qualité',allocations:'Affecter un arrivage',stock:isAdmin?'Stock central & audit':'Stock de ma boutique',products:isAdmin?'Catalogue produits':'Produits disponibles',stores:'Boutiques vendeurs',sales:isAdmin?'Ventes & commandes':'Ventes de la boutique',returns:'Retours & échanges',reports:isAdmin?'Analyses & rapports':'Performance par arrivage',receipts:'Réceptions de transfert',home:'Bienvenue dans notre univers',shop:'La boutique',orders:'Mes commandes',cart:'Mon panier'};
+  const titles={dashboard:'Tableau de bord',arrivals:'Arrivages & contrôle qualité',allocations:'Affecter un arrivage',stock:isAdmin?'Stock central':'Mon stock',products:'Catalogue produits',stores:'Boutiques vendeurs',sales:isAdmin?'Commandes du réseau':'Ventes en magasin',returns:'Retours & échanges',reports:isAdmin?'Analyses & rapports':'Stock & ventes par arrivage',receipts:'Réceptions de transfert',audit:'Audit & inventaire',sellerOrders:'Commandes à préparer',restock:'Demander un réassort',home:'Accueil',shop:'La boutique',productDetail:'Fiche produit',orders:'Mes commandes',cart:'Mon panier'};
   $('#crumbPage').textContent=titles[page]||'Tableau de bord';$('#userName').textContent=isCustomer?'Visiteur':isAdmin?'Administration':st?.name||'Vendeur';$('#userRole').textContent=isCustomer?'Mini Kids Planet':isAdmin?'Centre & réseau':st?.shop||'Boutique vendeuse';$('#userAvatar').textContent=isCustomer?'K':isAdmin?'M':(st?.name||'V').slice(-1);
   $('#topCart').classList.toggle('hidden',!isCustomer);$('#cartCount').textContent=db.cart.reduce((a,x)=>a+x.qty,0);
-  const views={dashboard,arrivals,allocations,stock,products,stores,sales,returns,reports,receipts,home,shop,orders,cart};
+  const count=db.cart.reduce((n,x)=>n+x.qty,0);if($('#customerCartCount'))$('#customerCartCount').textContent=count;
+  if($('#globalShopSearch'))$('#globalShopSearch').value=productQuery;
+  const views={dashboard,arrivals,allocations,stock,products,stores,sales,returns,reports,receipts,audit,sellerOrders,restock,home,shop,productDetail,orders,cart};
   $('#content').innerHTML=(views[page]||dashboard)();
   if(page==='allocations')updateAllocTotal();
 }
